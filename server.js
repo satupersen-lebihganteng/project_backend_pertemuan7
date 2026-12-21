@@ -12,10 +12,10 @@ const PORT = 5000;
 app.use(express.json());
 
 // Endpoint CRUD
-app.get("/data", ambilDataData);
-app.post("/data", buatDataData);
-app.put("/data/:id", perbaruiDataData);
-app.delete("/data/:id", hapusDataData);
+app.get("/data", ambilData);
+app.post("/data", buatData);
+app.put("/data/:id", perbaruiData);
+app.delete("/data/:id", hapusData);
 
 // Endpoint Login
 app.post("/login", login);
