@@ -1,0 +1,35 @@
+apa gunanya const SALT_ROUNDS = 10; ?
+    dia itu untuk mengatur tingkat kesulitan saat mengacak password menggunakan bcrypt
+
+Fungsi Utama SALT_ROUNDS = 10 =
+    1. Menentukan kekuatan hashing
+    2. Menyeimbangkan keamanan dan kecepatan
+============================================================================================================================================
+const { nama, email, password, ...rest } = req.body;
+    apa itu ...rest?
+    Pada baris const { nama, email, password, ...rest } = req.body;, ...rest adalah rest pattern pada destructuring objek JavaScript.
+    
+Fungsinya: Menampung sisa properti/field lain dari req.body yang tidak disebutkan satu per satu di depan (nama, email, password) ke dalam satu objek baru bernama rest
+.
+
+Contoh: Jika klien mengirim JSON berisi nama, email, password, alamat, dan jabatan, maka alamat dan jabatan otomatis masuk ke rest ({ alamat: "...", jabatan: "..." }). Lalu saat disebar (...rest) di dalam newItem, properti tambahan tersebut ikut tersimpan ke objek baru
+.
+
+Apakah nama rest harus rest? Tidak harus—nama variabelnya bebas (misalnya ...sisa atau ...extra), asal ada tiga titik (...) di depannya. Namun rest adalah konvensi yang paling umum dibaca developer lain.
+
+============================================================================================================================================
+
+apa sih maksud dari login dengan bcrypt.compare?
+    Login dengan bcrypt.compare artinya proses verifikasi password saat pengguna masuk (login) dengan cara membandingkan password polos (plain password) yang baru diketik pengguna dengan password yang sudah di-hash (hashed password) dan tersimpan di data/database
+.
+
+Alur Kerja-nya = 
+    1. Mengambil email dan password dari req.body, lalu mengecek apakah keduanya sudah terisi
+.
+    2. Mencari data pengguna berdasarkan email; jika tidak ketemu, mengembalikan respons gagal (404 / "Email tidak ditemukan")
+.
+    3. Menjalankan const isMatch = await bcrypt.compare(password, user.password); untuk mencocokkan password yang dikirim dengan hash milik user
+.
+    4. Jika !isMatch (false), mengembalikan pesan error (401 / "Password salah"); jika true, mengembalikan respons login berhasil beserta data aman pengguna (seperti id, nama, dan email—tanpa ikut mengirim password).
+
+================================================================================================================================================
