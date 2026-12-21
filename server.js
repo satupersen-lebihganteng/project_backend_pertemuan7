@@ -3,7 +3,8 @@ import {
     ambilData, 
     buatData, 
     perbaruiData, 
-    hapusData
+    hapusData,
+    login
 } from "./controller.js";
 
 const app = express();
