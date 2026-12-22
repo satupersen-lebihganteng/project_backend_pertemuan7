@@ -1,6 +1,6 @@
 export const successRes = (res, status, message, data = null) => {
     return res.status(status).json({
-        succes: true,
+        success: true,
         message,
         data
     });
